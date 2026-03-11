@@ -1,0 +1,147 @@
+{
+  "name": "ai-config-explorer",
+  "displayName": "AI Config Explorer",
+  "description": "Highlights and separates .cursor and .claude folders in the Explorer sidebar",
+  "version": "0.1.0",
+  "publisher": "SeanPowell",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cursor",
+    "claude",
+    "ai",
+    "explorer",
+    "config"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiConfigPanel",
+          "title": "AI Config",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "aiConfigExplorer",
+          "name": "AI Config",
+          "contextualTitle": "AI Config Files",
+          "visibility": "visible",
+          "initialSize": 1
+        }
+      ],
+      "aiConfigPanel": [
+        {
+          "id": "aiConfigExplorerFull",
+          "name": "Files",
+          "contextualTitle": "AI Config Files",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "aiConfigExplorer",
+        "contents": "No AI config folders found.\n\nThe extension looks for **.cursor** and **.claude** folders at the workspace root.\n\n[Open a workspace folder](command:vscode.openFolder)"
+      },
+      {
+        "view": "aiConfigExplorerFull",
+        "contents": "No AI config folders found.\n\nThe extension looks for **.cursor** and **.claude** folders at the workspace root.\n\n[Open a workspace folder](command:vscode.openFolder)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "aiConfigExplorer.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "AI Config"
+      },
+      {
+        "command": "aiConfigExplorer.openFile",
+        "title": "Open File",
+        "icon": "$(go-to-file)",
+        "category": "AI Config"
+      },
+      {
+        "command": "aiConfigExplorer.revealInExplorer",
+        "title": "Reveal in Explorer",
+        "icon": "$(folder-opened)",
+        "category": "AI Config"
+      },
+      {
+        "command": "aiConfigExplorer.toggleHideFromExplorer",
+        "title": "Toggle: Hide Agent Folders from File Explorer",
+        "category": "AI Config"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiConfigExplorer.refresh",
+          "when": "view == aiConfigExplorer || view == aiConfigExplorerFull",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "aiConfigExplorer.openFile",
+          "when": "(view == aiConfigExplorer || view == aiConfigExplorerFull) && viewItem == file",
+          "group": "inline@1"
+        },
+        {
+          "command": "aiConfigExplorer.revealInExplorer",
+          "when": "view == aiConfigExplorer || view == aiConfigExplorerFull",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Config Explorer",
+      "properties": {
+        "aiConfigExplorer.targetFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".cursor",
+            ".claude"
+          ],
+          "description": "Folders to show in the AI Config Explorer panel (relative to workspace root)."
+        },
+        "aiConfigExplorer.hideFromNativeExplorer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide agent folders (.cursor, .claude) from the native file explorer so they only appear in the AI Config section."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none">
+  <!-- Outer diamond shape representing AI/config -->
+  <path d="M8 1L15 8L8 15L1 8Z" fill="#4FC3F7" fill-opacity="0.2" stroke="#4FC3F7" stroke-width="1.5"/>
+  <!-- Inner dot -->
+  <circle cx="8" cy="8" r="2.5" fill="#4FC3F7"/>
+  <!-- Small accent dots at cardinal points -->
+  <circle cx="8" cy="3.5" r="1" fill="#FFB74D"/>
+  <circle cx="8" cy="12.5" r="1" fill="#FFB74D"/>
+</svg>
